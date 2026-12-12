@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+tests
+scripts
+contracts
+*.md
+.env*
+docker-compose.yml
+requirements-dev.*
+requirements*.in
+pyproject.toml

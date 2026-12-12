@@ -1,0 +1,84 @@
+{
+  "legacy": {
+    "EUR": {
+      "date": "2026-09-15",
+      "long": 209000,
+      "short": 235993,
+      "net": -26993,
+      "net_change": 15623,
+      "matched": "EURO FX - CHICAGO MERCANTILE EXCHANGE"
+    },
+    "GBP": {
+      "date": "2026-09-15",
+      "long": 69331,
+      "short": 128046,
+      "net": -58715,
+      "net_change": 121,
+      "matched": "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE"
+    },
+    "JPY": {
+      "date": "2026-09-15",
+      "long": 237951,
+      "short": 117592,
+      "net": 120359,
+      "net_change": 109563,
+      "matched": "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE"
+    },
+    "CHF": {
+      "date": "2026-09-15",
+      "long": 20263,
+      "short": 49251,
+      "net": -28988,
+      "net_change": 997,
+      "matched": "SWISS FRANC - CHICAGO MERCANTILE EXCHANGE"
+    },
+    "CAD": {
+      "date": "2026-09-15",
+      "long": 73950,
+      "short": 111527,
+      "net": -37577,
+      "net_change": 32922,
+      "matched": "CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE"
+    },
+    "AUD": {
+      "date": "2026-09-15",
+      "long": 114312,
+      "short": 153218,
+      "net": -38906,
+      "net_change": -4036,
+      "matched": "AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE"
+    },
+    "NZD": {
+      "date": "2026-09-15",
+      "long": 32859,
+      "short": 22341,
+      "net": 10518,
+      "net_change": 4286,
+      "matched": "NZ DOLLAR - CHICAGO MERCANTILE EXCHANGE"
+    },
+    "XAU": {
+      "date": "2026-09-15",
+      "long": 258059,
+      "short": 27721,
+      "net": 230338,
+      "net_change": -1622,
+      "matched": "GOLD - COMMODITY EXCHANGE INC."
+    }
+  },
+  "usd_correct_exact_match": {
+    "date": "2026-08-04",
+    "long": 16271,
+    "short": 12422,
+    "net": 3849,
+    "net_change": 5450,
+    "matched": "USD INDEX - ICE FUTURES U.S."
+  },
+  "usd_monolith_substring_match": {
+    "date": "2026-08-04",
+    "long": 24786,
+    "short": 126534,
+    "net": -101748,
+    "net_change": -100147,
+    "matched": "CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE"
+  }
+}

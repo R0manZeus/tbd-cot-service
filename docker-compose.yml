@@ -1,0 +1,30 @@
+# Local development without Kubernetes: Postgres + API (events are logged, auth is off).
+services:
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: cot, POSTGRES_PASSWORD: cot, POSTGRES_DB: cot}
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cot"]
+      interval: 3s
+      retries: 10
+  migrate:
+    build: .
+    command: ["alembic", "upgrade", "head"]
+    environment: &env
+      DATABASE_URL: postgresql://cot:cot@db:5432/cot
+      APP_ENV: development
+      EVENTS_BACKEND: log
+      AUTH_ENABLED: "false"
+    depends_on: {db: {condition: service_healthy}}
+  api:
+    build: .
+    environment: *env
+    ports: ["8000:8000"]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+  cot-job:   # run once: docker compose run --rm cot-job
+    build: .
+    command: ["python", "-m", "app.scheduler.cot_job"]
+    environment: *env
+    profiles: ["job"]
+    depends_on: {migrate: {condition: service_completed_successfully}}

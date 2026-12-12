@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cot.positioning.updated.v1",
+  "title": "cot.positioning.updated (v1)",
+  "description": "Published by tbd-cot-service when a CFTC report row is inserted or revised. Topic: cot.positioning.updated. Kafka/partition key: currency. Delivery is at-least-once: consumers must dedupe on event_id.",
+  "type": "object",
+  "required": ["schema_version", "event_id", "currency", "report_date", "long_contracts", "short_contracts", "net_position", "net_change", "cot_score", "sentiment", "previous_report_date", "previous_cot_score", "fetched_at"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "event_id": {"type": "string", "format": "uuid", "description": "uuid5(currency, report_date, net_position): stable across redelivery"},
+    "currency": {"enum": ["USD", "EUR", "GBP", "JPY", "AUD", "NZD", "CAD", "CHF", "XAU"]},
+    "report_date": {"type": "string", "format": "date"},
+    "long_contracts": {"type": "integer"},
+    "short_contracts": {"type": "integer"},
+    "net_position": {"type": "integer"},
+    "net_change": {"type": "integer", "description": "vs previous report; 0 when no previous report exists"},
+    "cot_score": {"type": "number", "minimum": 0, "maximum": 100},
+    "sentiment": {"enum": ["strongly_bullish", "bullish", "neutral", "bearish", "strongly_bearish"]},
+    "previous_report_date": {"type": ["string", "null"], "format": "date", "description": "null until a prior row is stored locally"},
+    "previous_cot_score": {"type": ["number", "null"]},
+    "fetched_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false
+}
